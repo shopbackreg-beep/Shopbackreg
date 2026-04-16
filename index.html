@@ -326,35 +326,29 @@
     }
 
     function buyNow() {
-      const contact = document.getElementById('contact-section');
-      contact.classList.add('show');
-      setTimeout(() => {
-        contact.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
+      openPopup(); // mở popup chọn liên hệ
     }
       function toggleDetail(id) {
       const el = document.getElementById(id);
       el.classList.toggle('hidden');
     }
-    document.addEventListener("DOMContentLoaded", function () {
-
+  document.addEventListener("DOMContentLoaded", function () {
   const music = document.getElementById("bg-music");
   music.volume = 0.3;
 
-  document.addEventListener("click", () => {
-    music.play();
-  }, { once: true });
+  const playMusic = () => {
+    music.muted = false;
+    music.play().catch(() => {});
+  };
 
-  window.toggleMusic = function () {
-    if (music.paused) {
-      music.play();
-    } else {
-      music.pause();
-    }
-  }
+  // thử chạy luôn
+  playMusic();
 
+  // fallback nếu bị chặn
+  document.addEventListener("mousemove", playMusic, { once: true });
+  document.addEventListener("scroll", playMusic, { once: true });
+  document.addEventListener("touchstart", playMusic, { once: true });
 });
-  
 
 
 
@@ -363,18 +357,20 @@
 
 
   function openPopup() {
-    document.getElementById("contact-popup").classList.remove("hidden");
-  }
+  document.getElementById("contact-popup").classList.remove("hidden");
+}
 
-  function closePopup() {
-    document.getElementById("contact-popup").classList.add("hidden");
-  }
+function closePopup() {
+  document.getElementById("contact-popup").classList.add("hidden");
+}
+  function playMusicManual() {
+  const music = document.getElementById("bg-music");
+  music.muted = false;
+  music.volume = 0.3;
+  music.play();
+}
   </script>
-<button onclick="toggleMusic()" 
-class="fixed bottom-5 right-5 bg-green-500 hover:bg-green-400 text-black px-4 py-2 rounded-full shadow-lg">
-  🔊
-</button>
-<audio id="bg-music" loop>
+<audio id="bg-music" autoplay loop muted>
   <source src="1.mp3" type="audio/mpeg">
 </audio>
 
@@ -414,5 +410,9 @@ class="fixed bottom-5 right-5 bg-green-500 hover:bg-green-400 text-black px-4 py
 
   </div>
 </div>
+<button onclick="playMusicManual()" 
+class="fixed bottom-5 right-5 bg-green-500 text-black px-4 py-2 rounded-full z-50">
+  🔊 Bật nhạc
+</button>
 </body>
 </html>
