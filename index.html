@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHOP BackReg - Chuyên File Free Fire</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body {
+  background: radial-gradient(circle at 20% 20%, #0f172a, #020617 70%);
+  background-color: #020617;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  overflow-x: hidden;
+  }
+
+  /* hiệu ứng đường neon */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: 
+      linear-gradient(120deg, transparent 40%, rgba(34,255,136,0.15), transparent 60%),
+      linear-gradient(-120deg, transparent 40%, rgba(0,255,255,0.1), transparent 60%);
+    pointer-events: none;
+  }
+    .neon-text {
+      text-shadow: 0 0 10px #22ff88, 0 0 20px #22ff88;
+    }
+    .card {
+      transition: all 0.4s ease;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 30px rgba(34, 255, 136, 0.3);
+    }
+    .contact-card {
+      transition: all 0.3s ease;
+    }
+    .contact-card:hover {
+      transform: translateY(-8px);
+    }
+    #contact-section {
+      display: none;
+      opacity: 0;
+      transition: all 0.6s ease;
+    }
+    #contact-section.show {
+      display: block;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="text-white min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-black/90 backdrop-blur-md border-b border-green-500/30 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-green-500 rounded-full flex items-center justify-center">
+          <i class="fas fa-gamepad text-black text-xl"></i>
+        </div>
+        <h1 class="text-2xl font-bold tracking-wider">
+          <span class="text-green-400">SHOP</span> <span class="text-white">BackReg</span>
+        </h1>
+      </div>
+      
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#" class="hover:text-green-400 transition">TRANG CHỦ</a>
+        <a href="#products-section" class="hover:text-green-400 transition">SẢN PHẨM</a>
+        <a href="#" class="hover:text-green-400 transition">GIỚI THIỆU</a>
+        <a onclick="toggleContact()" class="hover:text-green-400 transition cursor-pointer">LIÊN HỆ</a>
+      </nav>
+
+      <button onclick="toggleContact()" class="bg-green-500 hover:bg-green-400 text-black font-bold px-5 py-2.5 rounded-full flex items-center gap-2 transition text-sm md:text-base">
+        <i class="fas fa-shopping-cart"></i> MUA NGAY
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative py-16 md:py-24 text-center">
+    <div class="max-w-5xl mx-auto px-4 md:px-6">
+      <h1 class="text-5xl md:text-7xl font-black neon-text mb-4">
+        SHOP <span class="text-white">BackReg</span>
+      </h1>
+      <p class="text-xl md:text-2xl text-green-400 font-semibold mb-3">Chuyên File Game Free Fire</p>
+      
+      <div class="flex flex-wrap justify-center gap-4 mt-10">
+        <button onclick="document.getElementById('products-section').scrollIntoView({behavior: 'smooth'})" 
+                class="bg-green-500 hover:bg-green-400 text-black font-bold px-8 py-4 rounded-full flex items-center gap-3 transition">
+          <i class="fas fa-eye"></i> XEM SẢN PHẨM
+        </button>
+        <button onclick="toggleContact()" 
+                class="border border-green-500 hover:bg-green-500/10 font-bold px-8 py-4 rounded-full flex items-center gap-3 transition">
+          <i class="fas fa-headset"></i> LIÊN HỆ NGAY
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products-section" class="max-w-7xl mx-auto px-4 md:px-6 py-16">
+    <h2 class="text-4xl font-bold text-center mb-4">Các Gói Sản Phẩm</h2>
+    <p class="text-center text-green-400 mb-12">Data Regedit • Aimlock • Fix Rung • Tầm Nhẹ — Tất cả dành cho Free Fire</p>
+
+    <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+      <!-- Gói Rẻ -->
+      <div class="card bg-zinc-900/80 border border-green-500/30 rounded-3xl p-6 md:p-8">
+        <div class="bg-green-500 text-black text-center py-1.5 rounded-full text-sm font-bold mb-6">MUA HỘ BÁCH</div>
+        <h3 class="text-3xl font-bold text-center mb-1">Gói Rẻ</h3>
+        <p class="text-center text-gray-400 mb-8">Dành cho người mới</p>
+        <div class="space-y-5 text-sm">
+          <div class="space-y-4 text-sm">
+
+          <!-- LockHead -->
+          <div>
+            <div onclick="toggleDetail('lock')" class="flex justify-between cursor-pointer">
+              <span>LockHEAD</span>
+              <span class="text-green-400">50k/ob ▾</span>
+            </div>
+            <div id="lock" class="hidden text-gray-400 mt-2 text-xs">
+              lock đầu cơ bản – phù hợp người đi phòng
+            </div>
+          </div>
+
+          <!-- Data Regedit -->
+          <div>
+            <div onclick="toggleDetail('reg')" class="flex justify-between cursor-pointer">
+              <span>Data Regedit</span>
+              <span class="text-green-400">80k/ob ▾</span>
+            </div>
+            <div id="reg" class="hidden text-gray-400 mt-2 text-xs">
+              Tối ưu nút bắn, êm tâm – nhắm đầu ~40%, fix lag ổn định
+            </div>
+          </div>
+
+          <!-- Fix Rung -->
+          <div>
+            <div onclick="toggleDetail('rung')" class="flex justify-between cursor-pointer">
+              <span>Fix Rung</span>
+              <span class="text-green-400">60k/ob ▾</span>
+            </div>
+            <div id="rung" class="hidden text-gray-400 mt-2 text-xs">
+              Fix rung giật khi bắn – ổn định tâm súng
+            </div>
+          </div>
+
+        </div>
+        </div>
+        <button onclick="buyNow()" class="w-full mt-10 bg-green-500 hover:bg-green-400 text-black font-bold py-4 rounded-2xl transition">
+          MUA NGAY
+        </button>
+      </div>
+
+      <!-- Gói Thường -->
+      <div class="card bg-zinc-900/80 border border-cyan-500/50 rounded-3xl p-6 md:p-8 relative scale-105">
+        <div class="bg-cyan-500 text-black text-center py-1.5 rounded-full text-sm font-bold mb-6">PHỔ BIẾN</div>
+        <h3 class="text-3xl font-bold text-center mb-1 text-cyan-400">Gói Thường</h3>
+        <p class="text-center text-gray-400 mb-8">Lựa chọn tốt nhất</p>
+        <div class="space-y-5 text-sm">
+          <div class="space-y-4 text-sm">
+            <!-- Aimlock nâng cao -->
+            <div>
+              <div onclick="toggleDetail('aimnc')" class="flex justify-between cursor-pointer">
+                <span>AimLock Nâng Cao</span>
+                <span class="text-cyan-400">150k/vĩnh viễn ▾</span>
+              </div>
+              <div id="aimnc" class="hidden text-gray-400 mt-2 text-xs">
+                Aimlock hỗ trợ bắt đầu cực chuẩn, không bị phát hiện – hỗ trợ mọi thiết bị
+              </div>
+            </div>
+
+            <!-- Data định vị -->
+            <div>
+              <div onclick="toggleDetail('dinhvi')" class="flex justify-between cursor-pointer">
+                <span>Data Định Vị</span>
+                <span class="text-cyan-400">100k/ob ▾</span>
+              </div>
+              <div id="dinhvi" class="hidden text-gray-400 mt-2 text-xs">
+                Xác định vị trí súng và kẻ địch – định vị chính xác
+              </div>
+            </div>
+
+            <!-- Tối ưu + fix lag -->
+            <div>
+              <div onclick="toggleDetail('toiuu')" class="flex justify-between cursor-pointer">
+                <span>Tối Ưu + Fix Lag</span>
+                <span class="text-emerald-400">miễn phí khi mua ▾</span>
+              </div>
+              <div id="toiuu" class="hidden text-gray-400 mt-2 text-xs">
+                Tối ưu hóa thiết bị, giảm giật lag – giúp máy chạy mượt khi chơi game
+              </div>
+  </div>
+
+</div>
+        </div>
+        <button onclick="buyNow()" class="w-full mt-10 bg-gradient-to-r from-cyan-400 to-purple-500 text-black font-bold py-4 rounded-2xl transition">
+          MUA NGAY
+        </button>
+      </div>
+
+      <!-- Gói Cao Cấp -->
+      <div class="card bg-zinc-900/80 border border-yellow-500/50 rounded-3xl p-6 md:p-8">
+        <div class="bg-yellow-500 text-black text-center py-1.5 rounded-full text-sm font-bold mb-6">CAO CẤP</div>
+        <h3 class="text-3xl font-bold text-center mb-1 text-yellow-400">Gói Cao Cấp</h3>
+        <p class="text-center text-gray-400 mb-8">Trải nghiệm đỉnh cao</p>
+        <div class="space-y-5 text-sm">
+          <div class="space-y-4 text-sm">
+
+            <!-- Aim cổ -->
+            <div>
+              <div onclick="toggleDetail('aimco')" class="flex justify-between cursor-pointer">
+                <span>AIM Cổ</span>
+                <span class="text-yellow-400">300k/vĩnh viễn ▾</span>
+              </div>
+              <div id="aimco" class="hidden text-gray-400 mt-2 text-xs">
+                Nhẹ tâm tự ghim cổ – kéo nhẹ là lên đầu, cực dễ sử dụng
+              </div>
+            </div>
+
+            <!-- Aim body -->
+            <div>
+              <div onclick="toggleDetail('aimbody')" class="flex justify-between cursor-pointer">
+                <span>Aim Body</span>
+                <span class="text-yellow-400">400k/vĩnh viễn ▾</span>
+              </div>
+              <div id="aimbody" class="hidden text-gray-400 mt-2 text-xs">
+                Bắn vào người sẽ lên full đỏ – phù hợp bắn phòng, dễ kiểm soát
+              </div>
+            </div>
+
+            <!-- Aimdrag -->
+            <div>
+              <div onclick="toggleDetail('aimdrag')" class="flex justify-between cursor-pointer">
+                <span>Aimdrag</span>
+                <span class="text-yellow-400">Liên hệ ▾</span>
+              </div>
+              <div id="aimdrag" class="hidden text-gray-400 mt-2 text-xs">
+                Ghim súng vào hai bên đầu kẻ địch – kéo tâm cực mượt
+              </div>
+            </div>
+
+            <!-- Super Head -->
+            <div>
+              <div onclick="toggleDetail('superhead')" class="flex justify-between cursor-pointer">
+                <span>Super Head</span>
+                <span class="text-yellow-400">Liên hệ ▾</span>
+              </div>
+              <div id="superhead" class="hidden text-gray-400 mt-2 text-xs">
+                Khóa chặt đầu – tâm không rung, không nhiễu
+              </div>
+            </div>
+
+            <!-- Aimlock Auto -->
+            <div>
+              <div onclick="toggleDetail('aimauto')" class="flex justify-between cursor-pointer">
+                <span>AimLock Auto</span>
+                <span class="text-yellow-400">250k/Vĩnh viễn ▾</span>
+              </div>
+              <div id="aimauto" class="hidden text-gray-400 mt-2 text-xs">
+                Auto ghim đầu 70-80% – mỗi OB sẽ tự cập nhật, không mất tác dụng
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <button onclick="buyNow()" class="w-full mt-10 bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-bold py-4 rounded-2xl transition">
+          MUA NGAY
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Liên Hệ Shop -->
+  <section id="contact-section" class="max-w-6xl mx-auto px-4 md:px-6 py-16 bg-black/40">
+    <div class="flex justify-between items-start mb-8">
+      <div>
+        <h2 class="text-4xl md:text-5xl font-bold">Liên Hệ Shop</h2>
+        <p class="text-green-400 mt-2">Hỗ trợ 24/7 - Tư vấn & Mua hàng nhanh</p>
+      </div>
+      <button onclick="toggleContact()" class="text-3xl text-gray-400 hover:text-white">✕</button>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+      <div class="contact-card bg-gradient-to-br from-red-950 to-black border border-red-500/30 rounded-3xl p-6 text-center">
+        <i class="fab fa-tiktok text-5xl mb-4 text-red-500"></i>
+        <h3 class="font-bold">TikTok</h3>
+        <p class="text-red-400">@backregedit</p>
+      </div>
+      <div class="contact-card bg-gradient-to-br from-blue-950 to-black border border-blue-500/30 rounded-3xl p-6 text-center">
+        <i class="fab fa-facebook-f text-5xl mb-4 text-blue-500"></i>
+        <h3 class="font-bold">Facebook</h3>
+        <p class="text-blue-400">SHOP BackReg</p>
+      </div>
+      <div class="contact-card bg-gradient-to-br from-cyan-950 to-black border border-cyan-500/30 rounded-3xl p-6 text-center">
+        <i class="fas fa-comment-dots text-5xl mb-4 text-cyan-400"></i>
+        <h3 class="font-bold">Zalo</h3>
+        <p class="text-cyan-400">0789.435.999</p>
+      </div>
+      <div class="contact-card bg-gradient-to-br from-indigo-950 to-black border border-indigo-500/30 rounded-3xl p-6 text-center">
+        <i class="fab fa-discord text-5xl mb-4 text-indigo-400"></i>
+        <h3 class="font-bold">Discord</h3>
+        <p class="text-indigo-400">SHOP BackReg</p>
+      </div>
+    </div>
+
+    <div class="mt-10 text-center bg-green-900/30 border border-green-500/30 rounded-3xl py-6">
+      <div class="inline-flex items-center gap-3 bg-green-900/70 px-8 py-3 rounded-2xl">
+        <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+        <span class="font-bold text-green-400">ONLINE 24/7</span>
+      </div>
+      <p class="mt-4 text-gray-300">Phản hồi nhanh trong vòng 5 phút • Uy tín 100%</p>
+    </div>
+  </section>
+
+  <footer class="bg-black py-8 text-center text-sm text-gray-500">
+    © 2026 SHOP BackReg - Chuyên File Free Fire
+  </footer>
+
+  <script>
+    function toggleContact() {
+      const contact = document.getElementById('contact-section');
+      contact.classList.toggle('show');
+      if (contact.classList.contains('show')) {
+        contact.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function buyNow() {
+      const contact = document.getElementById('contact-section');
+      contact.classList.add('show');
+      setTimeout(() => {
+        contact.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+      function toggleDetail(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('hidden');
+    }
+  </script>
+  
+</body>
+</html>
